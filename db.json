@@ -1,0 +1,32 @@
+{
+  "events": [
+    {
+      "id": "1",
+      "title": "Neon Pulse Premiere",
+      "date": "2025-06-12",
+      "time": "22:00",
+      "club": "Neon Pulse",
+      "desc": "Synthwave och retro vibes hela natten.",
+      "image": "https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&q=80&w=600"
+    },
+    {
+      "id": "2",
+      "title": "Gala Opening",
+      "date": "2025-06-10",
+      "time": "18:00",
+      "club": "Gala Main Stage",
+      "desc": "Stora invigningen av festivalen.",
+      "image": "https://images.unsplash.com/photo-1492684223066-81342ee5ff30?auto=format&fit=crop&q=80&w=600"
+    },
+    {
+      "id": "1764463124947",
+      "title": "cyber",
+      "date": "2025-12-04",
+      "time": "05:42",
+      "club": "Neon Pulse",
+      "desc": "i love life ",
+      "image": ""
+    }
+  ],
+  "bookings": []
+}

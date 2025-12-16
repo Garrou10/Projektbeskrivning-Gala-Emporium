@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gala Emporium 2025</title>
+    
+    <link rel="stylesheet" href="projekt.css">
+</head>
+<body>
+
+    <!-- NAVIGATION -->
+    <nav>
+        <div class="container">
+            <h1>GALA EMPORIUM</h1>
+            <ul>
+                <!-- onclick-attributen förbereder för din JavaScript-navigering senare -->
+                <li><a href="#" onclick="app.navigate('home')">Hem</a></li>
+                <li><a href="#" onclick="app.navigate('club')">Klubb: Neon Pulse</a></li>
+                <li><a href="#" onclick="app.navigate('admin')">Admin</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- HUVUDINNEHÅLL -->
+    <main>
+
+        
+        <section id="home-view" class="active">
+            <header>
+                <h2>Välkommen till Scenen</h2>
+                <p>Här samlar vi stadens bästa liveframträdanden. Utforska våra klubbar och boka din upplevelse idag.</p>
+            </header>
+
+            <div class="events-wrapper">
+                <h3>Alla Kommande Evenemang</h3>
+                <!-- Här kommer JavaScript att skapa eventkorten -->
+                <div id="all-events-container" class="grid-container">
+                    <!-- Tomt just nu, fylls på av JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- VY 2: KLUBBSIDA "NEON PULSE" -->
+        <section id="club-view">
+            <div class="club-container">
+                <h2>// NEON PULSE_</h2>
+                
+                <div class="club-layout">
+                    <!-- Vänsterspalt: Intro -->
+                    <aside class="club-sidebar">
+                        <h3>SYSTEM STATUS: ONLINE</h3>
+                        <p>Vi är den digitala underjordens hjärta. Synthwave, Dark Techno och Cyberpunk-estetik.</p>
+                        
+                        <!-- Bild (ersätt src med din neonbild om du vill) -->
+                        <img src="neon2.png" alt="Futuristisk klubbmiljö" class="club-image">
+                        
+                        <ul class="club-info">
+                            <li>> Loc: Sektor 7, Källaren</li>
+                            <li>> Open: 22:00 - 05:00</li>
+                            <li>> Entry: Digital ID req.</li>
+                        </ul>
+                    </aside>
+
+                    <!-- Högerspalt: Eventlista -->
+                    <div class="club-content">
+                        <h3>>>> KOMMANDE SÄNDNINGAR</h3>
+                        <!-- Här kommer JavaScript att skapa klubbens specifika lista -->
+                        <div id="club-events-container">
+                            <!-- Tomt just nu, fylls på av JS -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- VY 3: ADMIN -->
+        <section id="admin-view">
+            <div class="admin-panel">
+                <h2>Admin Panel</h2>
+                
+                <!-- Formulär för att lägga till event -->
+                <form id="add-event-form">
+                    <div class="form-group">
+                        <label for="event-title">Titel på evenemang</label>
+                        <input type="text" id="event-title" required>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="event-date">Datum</label>
+                            <input type="date" id="event-date" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="event-time">Tid</label>
+                            <input type="time" id="event-time" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="event-club">Välj Klubb</label>
+                        <select id="event-club">
+                            <option value="Neon Pulse">Neon Pulse</option>
+                            <option value="Gala Main Stage">Gala Main Stage</option>
+                            <option value="Jazz Corner">Jazz Corner</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="event-desc">Beskrivning</label>
+                        <textarea id="event-desc" rows="3" required></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="event-image">Bild URL (valfri)</label>
+                        <input type="url" id="event-image" placeholder="https://...">
+                    </div>
+
+                    <button type="submit" class="btn-primary">+ Publicera Evenemang</button>
+                </form>
+
+                <!-- Lista över bokningar -->
+                <div class="bookings-section">
+                    <h3>Senaste Bokningar (Databas)</h3>
+                    <ul id="admin-bookings-list">
+                        <!-- Bokningar visas här via JS -->
+                        <li>Inga bokningar än.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer>
+        <p>&copy; 2025 Gala Emporium. Webbutveckling 1.</p>
+    </footer>
+
+    <!-- MODAL FÖR BOKNING  -->
+    <div id="booking-modal" class="modal">
+        <div class="modal-content">
+            <h3>Boka Biljetter</h3>
+            <p id="modal-event-name"></p>
+            
+            <form id="booking-form">
+                <input type="hidden" id="booking-event-id">
+                
+                <div class="form-group">
+                    <label for="booker-name">Ditt Namn</label>
+                    <input type="text" id="booker-name" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="booker-email">E-post</label>
+                    <input type="email" id="booker-email" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="ticket-count">Antal biljetter</label>
+                    <input type="number" id="ticket-count" min="1" max="10" value="1" required>
+                </div>
+                
+                
+                <div id="booking-message" class="hidden"></div>
+
+                <div class="modal-actions">
+                    <button type="button" onclick="app.closeModal()" class="btn-secondary">Avbryt</button>
+                    <button type="submit" class="btn-primary">Bekräfta</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    
+    <script src="projekt.js"></script>
+</body>
+</html>
